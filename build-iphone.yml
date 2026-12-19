@@ -1,0 +1,47 @@
+# Сборка приложения K-Диагност для iPhone (файл .ipa) на компьютере Apple от GitHub.
+# Запускается сама при каждой загрузке файлов. Готовый файл: вкладка Actions → последняя сборка → K-Diagnost-iPhone.
+name: Сборка для iPhone
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Кладём страницу внутрь приложения
+        run: |
+          set -e
+          mkdir -p ios/www/voice
+          cp index.html manifest.json icon.png ios/www/
+          cp voice/*.mp3 ios/www/voice/
+          sips -s format png -z 1024 1024 icon.png --out ios/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+
+      - name: Создаём проект Xcode
+        working-directory: ios
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Собираем приложение
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild -project KDiag.xcodeproj -target KDiag -configuration Release -sdk iphoneos \
+            SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+
+      - name: Упаковываем в .ipa
+        run: |
+          set -e
+          mkdir -p Payload
+          cp -R ios/build/Release-iphoneos/KDiag.app Payload/
+          zip -qry K-Diagnost.ipa Payload
+          ls -la K-Diagnost.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: K-Diagnost-iPhone
+          path: K-Diagnost.ipa
