@@ -1,0 +1,51 @@
+name: KDiag
+options:
+  bundleIdPrefix: com.kdiag
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    CODE_SIGNING_ALLOWED: "NO"
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGN_IDENTITY: ""
+targets:
+  KDiag:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Assets.xcassets
+      - path: www
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: KDiag
+        PRODUCT_BUNDLE_IDENTIFIER: com.kdiag.mobile
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: "NO"
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: "K-Диагност"
+        CFBundleName: "K-Диагност"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSRequiresIPhoneOS: true
+        NSBluetoothAlwaysUsageDescription: "Bluetooth нужен, чтобы подключиться к адаптеру ELM327 в машине."
+        NSBluetoothPeripheralUsageDescription: "Bluetooth нужен, чтобы подключиться к адаптеру ELM327 в машине."
+        UILaunchScreen:
+          UIColorName: LaunchBg
+        UIRequiresFullScreen: true
+        UIStatusBarStyle: UIStatusBarStyleLightContent
+        UIViewControllerBasedStatusBarAppearance: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        ITSAppUsesNonExemptEncryption: false

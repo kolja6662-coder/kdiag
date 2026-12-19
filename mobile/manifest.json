@@ -1,0 +1,10 @@
+﻿{
+  "name": "K-Диагност",
+  "short_name": "K-Диагност",
+  "description": "Диагностика и осмотр машины перед покупкой",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0E1116",
+  "theme_color": "#38BDF8",
+  "icons": [ { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" } ]
+}
